@@ -39,7 +39,7 @@ Without Shopify keys the app runs in demo mode: everything works except the Shop
 3. **Import the repo** in Vercel. If this code is on the `kun-oms` branch, set that as the production branch. `npm run build` applies database migrations before building.
 4. **First admin:** run once from your computer with the production `DATABASE_URL`:
    `SEED_ADMIN_BADGE=KF001 SEED_ADMIN_PIN=<your pin> npm run seed`
-5. **Cron:** `vercel.json` runs `/api/cron/sync` every 15 minutes. That needs a Vercel Pro plan; on Hobby, crons run once a day, so the webhooks carry the load and the daily run is the safety net.
+5. **Cron:** `vercel.json` runs `/api/cron/sync` once a day (06:00 Pakistan time), the most the Hobby plan allows. Webhooks bring orders in instantly; the daily run is the safety net. On Vercel Pro, change the schedule to `*/15 * * * *`.
 
 ## Connect Shopify
 

@@ -113,7 +113,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {errors.length > 0 && (
         <div className="card border-red-200">
           <h2 className="mb-2 font-semibold text-red-700">Shopify not updated ({errors.length})</h2>
-          <p className="mb-2 text-sm text-stone-500">Retried automatically every 15 minutes.</p>
+          <p className="mb-2 text-sm text-stone-500">Retried automatically by the daily sync.</p>
           <ul className="space-y-1 text-sm">
             {errors.map((e) => (
               <li key={e.id}><a className="font-medium text-kun" href={`/orders/${e.id}`}>{e.number}</a> — {e.err}</li>
